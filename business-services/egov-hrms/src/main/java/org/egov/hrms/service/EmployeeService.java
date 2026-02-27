@@ -240,6 +240,10 @@ public class EmployeeService {
 	 * @param employee
 	 */
 	private void enrichUser(Employee employee) {
+		if(StringUtils.isEmpty(employee.getCode())) {
+			throw new CustomException("ERR_HRMS_NULL_EMPLOYEE_CODE",
+					"Employee code is null after ID generation. Check IDGen service configuration for the tenant.");
+		}
 		List<String> pwdParams = new ArrayList<>();
 		pwdParams.add(employee.getCode());
 		pwdParams.add(employee.getUser().getMobileNumber());
